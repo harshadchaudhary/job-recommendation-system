@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | JobSmart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Job<span>Smart</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="resume-upload.html">Upload Resume</a></li>
+        <li><a href="dashboad.html" class="active">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Dashboard Section -->
+  <section class="dashboard">
+    <h2>Your Recommended Jobs</h2>
+
+    <!-- Job Cards -->
+    <div class="job-container">
+      <!-- Job Card Example -->
+      <div class="job-card">
+        <h3>Python Developer</h3>
+        <p><i class="fa fa-building"></i> ABC Tech Pvt Ltd</p>
+        <p><i class="fa fa-map-marker-alt"></i> Mumbai, India</p>
+        <p><i class="fa fa-percent"></i> Match Score: <strong>87%</strong></p>
+        <a href="#" class="btn">Apply Now</a>
+      </div>
+
+      <div class="job-card">
+        <h3>Full Stack Engineer</h3>
+        <p><i class="fa fa-building"></i> Infosys</p>
+        <p><i class="fa fa-map-marker-alt"></i> Pune, India</p>
+        <p><i class="fa fa-percent"></i> Match Score: <strong>81%</strong></p>
+        <a href="#" class="btn">Apply Now</a>
+      </div>
+
+      <div class="job-card">
+        <h3>Backend Developer</h3>
+        <p><i class="fa fa-building"></i> TCS</p>
+        <p><i class="fa fa-map-marker-alt"></i> Bangalore, India</p>
+        <p><i class="fa fa-percent"></i> Match Score: <strong>76%</strong></p>
+        <a href="#" class="btn">Apply Now</a>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="charts">
+      <div class="chart-box">
+        <h3>Job Categories</h3>
+        <canvas id="categoryChart"></canvas>
+      </div>
+      <div class="chart-box">
+        <h3>Match Scores</h3>
+        <canvas id="matchChart"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 JobSmart | Built with ❤️ using Python & AI</p>
+  </footer>
+
+  <!-- Chart.js Script -->
+  <script>
+    // Category Chart
+    const ctx1 = document.getElementById('categoryChart').getContext('2d');
+    new Chart(ctx1, {
+      type: 'doughnut',
+      data: {
+        labels: ['Developer', 'Designer', 'Data Analyst', 'Manager'],
+        datasets: [{
+          data: [40, 20, 25, 15],
+          backgroundColor: ['#00c9a7', '#ff6b6b', '#4d96ff', '#ffa500']
+        }]
+      }
+    });
+
+    // Match Score Chart
+    const ctx2 = document.getElementById('matchChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ['Python Dev', 'Full Stack', 'Backend Dev'],
+        datasets: [{
+          label: 'Match %',
+          data: [87, 81, 76],
+          backgroundColor: ['#00c9a7', '#4d96ff', '#ff6b6b']
+        }]
+      },
+      options: {
+        scales: {
+          y: { beginAtZero: true, max: 100 }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

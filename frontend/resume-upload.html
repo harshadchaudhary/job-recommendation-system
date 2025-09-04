@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Resume | JobSmart</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Job<span>Smart</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="resume-upload.html" class="active">Upload Resume</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Resume Upload Section -->
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Upload Your Resume</h2>
+      <p>Our AI will extract your skills and recommend the best jobs</p>
+      <form enctype="multipart/form-data">
+        <div class="input-group">
+          <i class="fa fa-file-alt"></i>
+          <input type="file" accept=".pdf,.doc,.docx" required>
+        </div>
+        <button type="submit" class="btn">Upload & Analyze</button>
+      </form>
+      <p class="switch-auth">Or, <a href="dashboard.html">skip and go to dashboard</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 JobSmart | Built with ❤️ using Python & AI</p>
+  </footer>
+</body>
+</html>

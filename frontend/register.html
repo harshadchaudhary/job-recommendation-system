@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register | JobSmart</title>
+
+  <!-- Styles (shared CSS) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Job<span>Smart</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="register.html" class="active">Register</a></li>
+        <li><a href="dashboad.html">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Register Section -->
+  <section class="auth-section">
+    <div class="auth-box">
+      <h2>Create an account</h2>
+      <p>Sign up to get AI-powered job recommendations tailored to your skills.</p>
+
+      <div id="message" style="display:none; margin-bottom:12px; font-weight:600;"></div>
+
+      <form id="registerForm" autocomplete="off">
+        <div class="input-group">
+          <i class="fa fa-user"></i>
+          <input id="name" name="name" type="text" placeholder="Full name" required />
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-envelope"></i>
+          <input id="email" name="email" type="email" placeholder="Email address" required />
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-lock"></i>
+          <input id="password" name="password" type="password" placeholder="Password (min 6 chars)" required />
+        </div>
+
+        <div class="input-group">
+          <i class="fa fa-tags"></i>
+          <input id="skills" name="skills" type="text" placeholder="Primary skills (e.g. python, react, sql)" />
+        </div>
+
+        <button id="registerBtn" type="submit" class="btn">Create Account</button>
+      </form>
+
+      <p class="switch-auth">Already have an account? <a href="login.html">Login here</a></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 JobSmart | Built with ❤️ using JavaScript & AI</p>
+  </footer>
+
+  <!-- Inline JS: handles registration -->
+  <script>
+    // Change this if your backend runs on a different host/port
+    const API_BASE = 'http://127.0.0.1:5000/api';
+
+    const form = document.getElementById('registerForm');
+    const btn = document.getElementById('registerBtn');
+    const msg = document.getElementById('message');
+
+    function showMessage(text, type = 'info') {
+      msg.style.display = text ? 'block' : 'none';
+      msg.textContent = text || '';
+      if (type === 'error') {
+        msg.style.color = '#ff6b6b';
+      } else if (type === 'success') {
+        msg.style.color = '#00c9a7';
+      } else {
+        msg.style.color = '#444';
+      }
+    }
+
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showMessage('', ''); // clear
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      const skills = document.getElementById('skills').value.trim();
+
+      // Basic validation
+      if (!name) { showMessage('Please enter your name.', 'error'); return; }
+      if (!validateEmail(email)) { showMessage('Please enter a valid email.', 'error'); return; }
+      if (!password || password.length < 6) { showMessage('Password must be at least 6 characters.', 'error'); return; }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating account...';
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, skills })
+        });
+
+        const data = await res.json().catch(() => ({ error: 'Invalid server response' }));
+
+        if (!res.ok) {
+          // Try to show friendly error message
+          const err = data.error || data.message || JSON.stringify(data);
+          showMessage(err, 'error');
+          btn.disabled = false;
+          btn.textContent = 'Create Account';
+          return;
+        }
+
+        // Success: store token & user, redirect to dashboard
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
+        if (data.user) {
+          localStorage.setItem('user', JSON.stringify(data.user));
+        }
+
+        showMessage('Account created — redirecting to dashboard...', 'success');
+
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 800);
+
+      } catch (err) {
+        console.error(err);
+        showMessage('Network error. Make sure backend is running.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

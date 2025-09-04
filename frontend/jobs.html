@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Job Listings | JobSmart</title>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Fonts + Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="logo">Job<span>Smart</span></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="jobs.html" class="active">Jobs</a></li>
+        <li><a href="dashboad.html">Dashboard</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Jobs Section -->
+  <section class="jobs-section">
+    <div class="jobs-header">
+      <h2>Find Your Next Opportunity</h2>
+      <p>Search and filter jobs tailored to your skills.</p>
+
+      <div class="job-filters">
+        <input type="text" id="search" placeholder="Search by job title..." />
+        <input type="text" id="skillFilter" placeholder="Filter by skill (e.g. react, sql)" />
+        <button id="filterBtn" class="btn"><i class="fa fa-search"></i> Search</button>
+      </div>
+    </div>
+
+    <div id="jobsContainer" class="jobs-container">
+      <!-- Job cards will be inserted here dynamically -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 JobSmart | Built with ❤️ using JavaScript & AI</p>
+  </footer>
+
+  <!-- Inline JS -->
+  <script>
+    const API_BASE = "http://127.0.0.1:5000/api";
+    const jobsContainer = document.getElementById("jobsContainer");
+    const searchInput = document.getElementById("search");
+    const skillInput = document.getElementById("skillFilter");
+    const filterBtn = document.getElementById("filterBtn");
+
+    // Load jobs
+    async function loadJobs() {
+      jobsContainer.innerHTML = "<p>Loading jobs...</p>";
+      try {
+        const token = localStorage.getItem("token");
+        const res = await fetch(`${API_BASE}/jobs/recommend`, {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+          },
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          jobsContainer.innerHTML = `<p style="color:red;">${data.error || "Failed to fetch jobs"}</p>`;
+          return;
+        }
+
+        renderJobs(data.jobs || []);
+      } catch (err) {
+        console.error(err);
+        jobsContainer.innerHTML = "<p style='color:red;'>Error loading jobs.</p>";
+      }
+    }
+
+    // Render jobs
+    function renderJobs(jobs) {
+      jobsContainer.innerHTML = "";
+
+      if (jobs.length === 0) {
+        jobsContainer.innerHTML = "<p>No jobs found.</p>";
+        return;
+      }
+
+      jobs.forEach(job => {
+        const card = document.createElement("div");
+        card.classList.add("job-card");
+
+        card.innerHTML = `
+          <h3>${job.title}</h3>
+          <p><strong>Company:</strong> ${job.company}</p>
+          <p><strong>Location:</strong> ${job.location}</p>
+          <p><strong>Skills:</strong> ${job.skills.join(", ")}</p>
+          <button class="btn apply-btn">Apply Now</button>
+        `;
+
+        jobsContainer.appendChild(card);
+      });
+    }
+
+    // Filter jobs
+    filterBtn.addEventListener("click", () => {
+      const search = searchInput.value.toLowerCase();
+      const skill = skillInput.value.toLowerCase();
+
+      const cards = document.querySelectorAll(".job-card");
+      cards.forEach(card => {
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const skills = card.querySelector("p:nth-child(4)").textContent.toLowerCase();
+
+        if (
+          (search && !title.includes(search)) ||
+          (skill && !skills.includes(skill))
+        ) {
+          card.style.display = "none";
+        } else {
+          card.style.display = "block";
+        }
+      });
+    });
+
+    // Initial load
+    loadJobs();
+  </script>
+</body>
+</html>
